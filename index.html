@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ale Lab</title>
+<meta name="claude:search" content="A dark neon sports prop research dashboard for NBA and NFL. Browse every posted player prop by game and team, see ranked top picks with filter checklists, parlays, shot maps and defense-by-position grids, and track a pick record. Looks like a props betting analytics site with a Miami Vice black, pink and cyan theme.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#07040f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ale Lab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Load guard: if any app file fails to load or the app throws while starting, show a visible message instead of a blank page. Plain inline JS/CSS so it works even when styles.css and the scripts are missing. */
+window.__problems = [];
+function __fail(msg, fatal) {
+  window.__problems.push(msg);
+  var box = document.getElementById('__loaderr');
+  if (!box) {
+    box = document.createElement('div'); box.id = '__loaderr'; box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;z-index:9999;left:12px;right:12px;top:12px;padding:14px 16px;border-radius:10px;border:2px solid #ff2d95;background:#1a0b2e;color:#fff;font:15px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px #000a';
+    (document.body || document.documentElement).appendChild(box);
+  }
+  box.innerHTML = '<b style="color:#ff2d95">Ale Lab could not start.</b><br>' + window.__problems.map(function (m) { return '&bull; ' + m; }).join('<br>') +
+    '<br><span style="opacity:.8">The app needs all of its files together (data.js, record.js, charts.js, cards.js, app.js, styles.css). Re-run the data build or re-upload the whole folder, then reload.</span>';
+}
+window.addEventListener('error', function (e) {
+  if (e.target && e.target !== window && (e.target.src || e.target.href)) {
+    var f = (e.target.src || e.target.href).split('/').pop().split('?')[0];
+    if (/\.(js|css)$/.test(f)) __fail('Could not load <code>' + f + '</code>.');
+  } else if (e.message) {
+    var msg = String(e.message).replace(/</g, '&lt;'), where = e.filename ? ' (' + e.filename.split('/').pop().split('?')[0] + ':' + e.lineno + ')' : '';
+    if (!e.filename && /^script error\.?$/i.test(msg)) {
+      /* the browser hides errors it cannot attribute to one of our files (a content blocker, an extension, a half-updated cache): only warn if the app really failed to draw */
+      setTimeout(function () { var v = document.getElementById('view'); if (!(v && v.children.length)) __fail('Script error: ' + msg + ' (the page did not finish loading: reload it)'); }, 4000);
+    } else { __fail('Script error: ' + msg + where); }
+  }
+}, true);
+</script>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="top-in">
+    <div class="brand"><i>◆</i><span>Ale Lab</span></div>
+    <div class="seg" id="lgseg"></div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search any player with a posted prop…  ( / )" autocomplete="off">
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="fresh" id="fresh"></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main id="view"></main>
+<footer id="sources"></footer>
+<button class="slipbtn" id="slipbtn" data-slipbtn>Slip</button>
+<div class="slipwrap" id="slipwrap"><div class="panel"><h2>My slip</h2><div id="slip"></div></div></div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<script src="data.js"></script>
+<script src="record.js"></script>
+<script src="charts.js"></script>
+<script src="cards.js"></script>
+<script src="custom.js"></script><script src="mybook.js"></script><script src="clv.js"></script><script src="tracker.js"></script><script src="corr.js"></script><script src="steam.js"></script><script src="sim.js"></script><script src="bank.js"></script><script src="parlay.js"></script><script src="mobile.js"></script><script src="app.js"></script>
+<script>
+(function () {
+  if (typeof PROP_DATA === 'undefined' || !PROP_DATA || !PROP_DATA.lg || !Object.keys(PROP_DATA.lg).length) __fail('<code>data.js</code> is missing or empty, so there are no props to show.');
+  if (typeof propCard !== 'function') __fail('<code>cards.js</code> did not load.');
+  if (typeof RECORD === 'undefined') console.warn('record.js missing: the Record tab will be empty');
+})();
+</script>
+</body>
+</html>
